@@ -1,179 +1,116 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hi">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#07111f">
-<title>A Christmas Story | Naitik & Astha</title>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#070b09">
+<title>NOËL — Chaar Log, Ek Yaadgaar Christmas</title>
 <style>
-  :root{--gold:#f4d28a;--cream:#fff7e8;--glass:rgba(7,17,31,.64)}
-  *{box-sizing:border-box} html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#07111f;color:var(--cream);font-family:Georgia,'Times New Roman',serif}
-  #scene{position:fixed;inset:0} canvas{display:block}
-  .vignette{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 38%,rgba(0,0,0,.54) 100%);z-index:2}
-  .topline{position:fixed;top:18px;left:0;right:0;text-align:center;z-index:5;letter-spacing:.28em;text-transform:uppercase;font:11px/1.5 system-ui;color:#e8d6b0;text-shadow:0 2px 12px #000}
-  .panel{position:fixed;z-index:6;left:50%;bottom:5.5%;transform:translateX(-50%);width:min(620px,92vw);padding:22px 22px 18px;text-align:center;background:linear-gradient(145deg,rgba(7,17,31,.86),rgba(19,34,48,.74));border:1px solid rgba(244,210,138,.4);border-radius:20px;box-shadow:0 18px 70px #0008;backdrop-filter:blur(12px)}
-  .eyebrow{font:10px system-ui;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:9px}
-  h1{font-size:clamp(27px,6vw,48px);font-weight:normal;margin:0 0 9px;color:#fff4d9;text-shadow:0 3px 20px #d9a84b55}
-  p{font:14px/1.65 system-ui,sans-serif;color:#e7e5e1;margin:0 auto 16px;max-width:490px}
-  .actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
-  button{border:1px solid #e7c77e;background:linear-gradient(135deg,#f2d99b,#b8873d);color:#1b1720;border-radius:999px;padding:11px 19px;font:600 12px system-ui;letter-spacing:.06em;cursor:pointer;box-shadow:0 5px 20px #0005}
-  button.secondary{background:transparent;color:#f8e9c9;border-color:#d7c18f}
-  button:hover{filter:brightness(1.12);transform:translateY(-1px)}
-  .hint{font:10px system-ui;color:#b8c4cf;margin-top:12px;letter-spacing:.08em}
-  .hidden{display:none!important}
-  .photo-modal{position:fixed;inset:0;z-index:10;background:#020811eF;display:none;align-items:center;justify-content:center;padding:18px}
-  .photo-modal.show{display:flex}
-  .modal-card{width:min(760px,96vw);max-height:90vh;overflow:auto;border:1px solid #c9a45e;border-radius:20px;background:#101c2b;padding:18px;box-shadow:0 20px 90px #000}
-  .modal-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
-  .modal-head h2{font-weight:normal;color:#f4d28a;margin:0;font-size:25px}
-  .gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-  .gallery img{width:100%;height:220px;object-fit:cover;border-radius:12px;border:1px solid #8c754b}
-  .letter{white-space:pre-line;font:15px/1.8 Georgia,serif;color:#f5ead6;background:#19283a;padding:20px;border-radius:14px;border:1px solid #8c754b}
-  .toast{position:fixed;top:48px;left:50%;transform:translateX(-50%);z-index:8;color:#ffe9b8;font:12px system-ui;letter-spacing:.16em;text-shadow:0 2px 12px #000;opacity:0;transition:opacity .5s;pointer-events:none;text-align:center;width:90vw}
-  .toast.show{opacity:1}
-  @media(max-width:600px){.panel{bottom:3%;padding:17px 15px}.gallery img{height:160px}.topline{top:12px;font-size:9px}.hint{font-size:9px}}
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap');
+:root{--night:#070b09;--forest:#10251c;--pine:#1d4432;--gold:#c9a66a;--pale:#f0dfb7;--ivory:#f5f0e5;--muted:#b8b6aa;--line:rgba(201,166,106,.25);--glass:rgba(17,29,23,.72)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--night);color:var(--ivory);font-family:'DM Sans',sans-serif;overflow-x:hidden}button,input,textarea{font:inherit}button{cursor:pointer}
+body:before{content:"";position:fixed;inset:0;z-index:-3;background:radial-gradient(ellipse at 50% -10%,#31503a55,transparent 48%),radial-gradient(ellipse at 8% 55%,#8a64211a,transparent 32%),radial-gradient(ellipse at 95% 75%,#19432d35,transparent 35%),#070b09}
+.noise{position:fixed;inset:0;pointer-events:none;z-index:15;opacity:.08;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.25'/%3E%3C/svg%3E")}
+#snow{position:fixed;inset:0;z-index:8;pointer-events:none;overflow:hidden}.flake{position:absolute;top:-20px;color:#fff;opacity:.55;text-shadow:0 0 12px #fff;animation:fall linear infinite}@keyframes fall{to{transform:translate3d(45px,110vh,0) rotate(360deg)}}
+.ambient{position:fixed;inset:-20%;z-index:-2;pointer-events:none;background:conic-gradient(from 180deg at 50% 50%,transparent,#c5a05a0b,transparent,#1b61421c,transparent);filter:blur(60px);animation:ambient 24s linear infinite}@keyframes ambient{to{transform:rotate(360deg)}}
+.topline{position:fixed;top:0;left:0;width:100%;height:2px;z-index:30;background:#ffffff0b}.topline span{display:block;height:100%;width:0;background:linear-gradient(90deg,#80613a,var(--pale),#9c7a42);box-shadow:0 0 12px var(--gold)}
+header{position:fixed;top:0;left:0;right:0;z-index:20;padding:21px clamp(18px,5vw,76px);display:flex;align-items:center;justify-content:space-between;background:linear-gradient(#060a08eF,#060a08a8,transparent);backdrop-filter:blur(12px)}
+.logo{font:500 17px 'Cormorant Garamond',serif;letter-spacing:.28em;color:var(--pale)}.logo small{display:block;font:8px 'DM Sans';letter-spacing:.42em;color:#9f947e;margin-top:3px}
+.nav{display:flex;gap:24px;align-items:center}.nav a{color:#c9c5b9;text-decoration:none;font-size:9px;letter-spacing:.19em;text-transform:uppercase;transition:.25s}.nav a:hover{color:var(--pale)}.tools{display:flex;gap:7px}.tool{border:1px solid var(--line);background:#111a15b8;color:var(--pale);padding:9px 12px;font-size:9px;letter-spacing:.12em}
+section{position:relative;padding:125px 7vw 95px;min-height:90vh;display:flex;align-items:center;justify-content:center;scroll-margin-top:55px}.wrap{width:min(1160px,100%)}.kicker{font-size:9px;letter-spacing:.42em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;justify-content:center;gap:13px}.kicker:before,.kicker:after{content:"";height:1px;width:35px;background:linear-gradient(90deg,transparent,var(--gold))}.kicker:after{transform:rotate(180deg)}
+h1,h2,h3,p{margin-top:0}.serif{font-family:'Cormorant Garamond',serif;font-weight:300}.hero{min-height:100svh;text-align:center;padding-top:135px;overflow:hidden}.hero:before{content:"";position:absolute;left:50%;top:10%;transform:translateX(-50%);width:min(760px,90vw);height:min(760px,90vw);border:1px solid #c9a66a17;border-radius:50%;box-shadow:0 0 0 35px #c9a66a08,0 0 0 75px #c9a66a05;pointer-events:none}
+.hero-title{font:300 clamp(65px,12vw,150px)/.78 'Cormorant Garamond',serif;letter-spacing:-.045em;margin:28px 0 24px;position:relative}.hero-title span{display:block;color:var(--pale);font-style:italic;font-weight:300}.hero-title em{font-size:.38em;letter-spacing:.37em;text-transform:uppercase;font-style:normal;color:#bca77f;display:block;margin-top:28px}
+.hero-copy{font:300 12px/2 'DM Sans';letter-spacing:.16em;color:#c2bcae;max-width:490px;margin:0 auto 28px}.actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.btn{padding:15px 24px;border:1px solid var(--gold);background:linear-gradient(115deg,#8f6a38,#e5cc91,#9c7744);color:#15130d;font-size:9px;letter-spacing:.2em;text-transform:uppercase;transition:.35s;box-shadow:0 8px 35px #c9a66a16}.btn:hover{transform:translateY(-4px);box-shadow:0 14px 45px #c9a66a3b}.btn-outline{background:#0c130f9c;color:var(--pale);border:1px solid #c9a66a65;box-shadow:none}
+scene{display:block}
+hero-art{display:block;position:relative;width:min(530px,90vw);height:260px;margin:32px auto 0}
+moon{display:block;position:absolute;right:12%;top:12px;width:58px;height:58px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff7d9,#c4a76a 60%,#725c39);box-shadow:0 0 45px #e6ce8c55}
+tree-art{display:block;position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:220px;height:245px;filter:drop-shadow(0 0 22px #1e6b4344)}
+tree-art:before{content:"";position:absolute;left:50%;top:24px;transform:translateX(-50%);width:0;height:0;border-left:110px solid transparent;border-right:110px solid transparent;border-bottom:210px solid #17402d}
+tree-art:after{content:"";position:absolute;left:50%;top:90px;transform:translateX(-50%);width:0;height:0;border-left:84px solid transparent;border-right:84px solid transparent;border-bottom:155px solid #20543a}
+trunk{position:absolute;bottom:0;left:calc(50% - 13px);width:26px;height:48px;background:linear-gradient(90deg,#392819,#77502b,#392819)}
+tree-star{position:absolute;z-index:2;top:3px;left:calc(50% - 13px);font-size:26px;color:#f8e6a9;text-shadow:0 0 22px #f7d98b;animation:starshine 2.5s infinite}
+@keyframes starshine{50%{transform:scale(1.24) rotate(15deg);filter:brightness(1.4)}}
+.bauble{position:absolute;z-index:3;width:9px;height:9px;border-radius:50%;background:#e8cc87;box-shadow:0 0 12px #e8cc87}.b1{left:70px;top:111px}.b2{right:67px;top:151px;background:#a64c3d}.b3{left:99px;top:184px;background:#a64c3d}.b4{right:95px;top:207px}.b5{left:120px;top:135px}
+.hill{position:absolute;bottom:0;left:0;right:0;height:65px;border-radius:50% 50% 0 0;background:linear-gradient(#f0eadb,#d2c9b3);opacity:.12}
+.scrollhint{margin-top:17px;color:#877f6d;font-size:8px;letter-spacing:.3em;text-transform:uppercase}
+.section-head{text-align:center;margin-bottom:42px}.section-head h2{font:300 clamp(42px,7vw,76px)/.95 'Cormorant Garamond';margin:18px 0 14px}.section-head h2 i{color:var(--pale);font-weight:300}.section-head p{font-size:11px;line-height:1.9;letter-spacing:.07em;color:var(--muted);max-width:540px;margin:auto}
+.divider{height:1px;width:70px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:22px auto}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.tile{position:relative;min-height:225px;padding:27px 25px 24px;background:linear-gradient(145deg,#17241cdd,#0b110eeb);border:1px solid #c9a66a29;overflow:hidden;transition:.45s;isolation:isolate}.tile:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 100% 0%,#c9a66a14,transparent 50%);z-index:-1}.tile:after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);transform:scaleX(0);transition:.4s}.tile:hover{transform:translateY(-7px);border-color:#c9a66a75;box-shadow:0 22px 60px #0005}.tile:hover:after{transform:scaleX(1)}.tile-num{position:absolute;right:19px;top:16px;font:italic 14px 'Cormorant Garamond';color:#8d7957}.tile-icon{font-size:27px;display:block;margin-bottom:20px;filter:drop-shadow(0 0 12px #c9a66a44)}.tile h3{font:400 26px 'Cormorant Garamond';margin:0 0 8px}.tile p{font-size:10px;line-height:1.8;color:#a9a99d;max-width:260px;min-height:38px}.tile button{border:0;border-bottom:1px solid #b99a60;padding:0 0 6px;background:none;color:var(--pale);font-size:8px;letter-spacing:.2em;margin-top:10px}
+.feature{border:1px solid #c9a66a42;background:linear-gradient(135deg,#17251cdd,#0a100d);box-shadow:0 30px 100px #0008;position:relative;padding:clamp(28px,6vw,68px);text-align:center;overflow:hidden}.feature:before,.feature:after{content:"✦";position:absolute;color:#c9a66a55;font-size:26px}.feature:before{top:22px;left:25px}.feature:after{bottom:22px;right:25px}.feature h3{font:300 clamp(36px,6vw,58px) 'Cormorant Garamond';margin:12px 0}.feature p{font-size:11px;line-height:1.9;color:var(--muted);max-width:540px;margin:0 auto 22px}.giftbox{font-size:78px;display:inline-block;filter:drop-shadow(0 0 25px #d4b06b55);animation:giftfloat 3s ease-in-out infinite;cursor:pointer}@keyframes giftfloat{50%{transform:translateY(-12px) rotate(4deg)}}
+.reveal{font:italic 25px 'Cormorant Garamond';line-height:1.45;color:var(--pale);max-width:620px;margin:22px auto 0;animation:fadeup .6s both}@keyframes fadeup{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}.hide{display:none!important}
+.letter{max-width:650px;margin:auto;padding:clamp(28px,6vw,58px);background:linear-gradient(135deg,#f3e9d4,#e0d1b1);color:#3c3020;box-shadow:0 24px 75px #0008;position:relative;transform:rotate(-.5deg)}.letter:before{content:"";position:absolute;inset:10px;border:1px solid #a78b5b77;pointer-events:none}.letter .stamp{font-size:28px;color:#947344}.letter .letter-kicker{font:8px 'DM Sans';letter-spacing:.32em;color:#8b744d}.letter h3{font:italic 36px 'Cormorant Garamond';font-weight:500;margin:16px 0}.letter p{font:17px/1.8 'Cormorant Garamond';color:#51432f}.letter .signature{font-style:italic;color:#92713d}
+.playbox{max-width:760px;margin:auto;text-align:center;border:1px solid var(--line);padding:35px;background:#111a15b8}.stars{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin:25px 0}.stars button{width:55px;height:55px;border-radius:50%;border:1px solid #b8995e77;background:#101811;color:var(--pale);font-size:28px;transition:.2s}.stars button:hover{background:#c9a66a22;transform:scale(1.12)}.stars button:disabled{opacity:.2;transform:scale(.8)}
+.jar{width:135px;height:155px;border:1px solid #c9a66a99;border-radius:28px 28px 20px 20px;margin:28px auto 24px;background:linear-gradient(115deg,#ffffff16,#c9a66a0b);display:grid;place-items:center;font-size:52px;position:relative;box-shadow:inset 0 0 28px #c9a66a0b,0 0 40px #c9a66a12}.jar:before{content:"";position:absolute;top:-10px;width:75px;height:13px;background:linear-gradient(90deg,#806039,#d8bd7f,#806039);border-radius:3px}
+textarea{display:block;width:min(500px,100%);min-height:90px;margin:0 auto 16px;padding:15px;color:var(--ivory);background:#080e0a;border:1px solid var(--line);outline:none;resize:vertical;font-size:12px}textarea:focus{border-color:var(--gold)}
+footer{border-top:1px solid #c9a66a20;text-align:center;padding:48px 20px 55px;color:#8e897c;font-size:8px;letter-spacing:.32em}footer b{display:block;font:300 25px 'Cormorant Garamond';letter-spacing:.2em;color:var(--pale);margin-bottom:10px}
+.modal{position:fixed;inset:0;background:#030604ed;z-index:40;display:grid;place-items:center;padding:20px;backdrop-filter:blur(12px)}.modalbox{width:min(540px,100%);padding:45px 34px;text-align:center;border:1px solid var(--gold);background:radial-gradient(circle at top,#1c3023,#0b100d 70%);box-shadow:0 30px 100px #000b;position:relative}.modalbox h3{font:300 43px 'Cormorant Garamond';margin:14px 0}.modalbox p{font-size:12px;line-height:1.9;color:#c3bdaf}.close{position:absolute;right:15px;top:12px;border:0;background:none;color:var(--gold);font-size:25px}.toast{position:fixed;z-index:50;bottom:25px;left:50%;transform:translate(-50%,20px);opacity:0;transition:.3s;background:var(--pale);color:#17140d;padding:13px 20px;font-size:10px;letter-spacing:.08em;max-width:90%;text-align:center}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:850px){.nav{display:none}.grid{grid-template-columns:repeat(2,1fr)}header{padding:17px 20px}}
+@media(max-width:520px){section{padding:105px 6vw 75px}.grid{grid-template-columns:1fr}.tile{min-height:185px}.hero-title{font-size:68px}.hero-art{transform:scale(.85);margin-top:5px;height:225px}.tools .tool{padding:8px}.logo{font-size:14px}.section-head{margin-bottom:30px}.letter p{font-size:16px}}
+
+.dossier-list{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:18px}
+.dossier-list button,.stars button{border:1px solid #c9a66a55;background:#111a15;color:var(--pale);padding:13px 16px;letter-spacing:.08em;transition:.25s}
+.dossier-list button:hover,.stars button:hover{background:#c9a66a;color:#111;transform:translateY(-2px)}
+@media(max-width:650px){.dossier-list{grid-template-columns:repeat(2,1fr)}.nav{display:none}.tile{min-height:205px}}
 </style>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
 </head>
 <body>
-<div id="scene"></div><div class="vignette"></div>
-<div class="topline">A little Christmas world made with friendship</div>
-<div class="toast" id="toast"></div>
-<section class="panel" id="panel">
-  <div class="eyebrow" id="eyebrow">A winter story begins</div>
-  <h1 id="title">The Christmas Tree</h1>
-  <p id="copy">A quiet snowy evening is waiting for two friends. Let's light up this little world together.</p>
-  <div class="actions" id="actions">
-    <button id="primary">Decorate the tree ✦</button>
-    <button class="secondary" id="sound">Sound: off</button>
-  </div>
-  <div class="hint" id="hint">Drag to look around · Scroll to zoom</div>
-</section>
-<div class="photo-modal" id="modal">
- <div class="modal-card">
-  <div class="modal-head"><h2 id="modalTitle">A little memory book</h2><button class="secondary" id="closeModal">Close ✕</button></div>
-  <div id="modalContent"></div>
- </div>
-</div>
+<div class="ambient"></div><div class="noise"></div><div id="snow"></div><div class="topline"><span id="progress"></span></div>
+<header><div class="logo">NOËL <small>CHAAR LOG · EK KISSA</small></div><div class="nav"><a href="#wonder">Dekho</a><a href="#gift">Surprise</a><a href="#letter">Khat</a><a href="#play">Masti Challenge</a><a href="#wish">Wish</a></div><div class="tools"><button class="tool" id="snowToggle">BARF · ON</button><button class="tool" id="soundToggle">SOUND · OFF</button></div></header>
+<section class="hero" id="home"><div class="wrap"><div class="kicker">EK PRIVATE CHRISTMAS EXPERIENCE</div><h1 class="hero-title">FOUR NAMES<br><span>ONE STORY</span><em>ASTHA · NAITIK · JUNNU · SINNU</em></h1><p class="hero-copy">Yeh normal Christmas wish nahi hai.<br>Thoda drama, thodi masti aur kuch unexpected surprises — sab ek hi jagah.</p><div class="actions"><button class="btn" onclick="go('wonder')">EXPERIENCE SHURU KARO</button><button class="btn btn-outline" onclick="show('Ek chhoti si baat','Aaj ka plan simple hai: phone side mein rakho, thoda enjoy karo aur iss chhoti si website mein chhupe surprises discover karo.')">EK SECRET NOTE KHOLO</button></div><hero-art><moon></moon><div class="hill"></div><tree-art><tree-star>✦</tree-star><trunk></trunk><i class="bauble b1"></i><i class="bauble b2"></i><i class="bauble b3"></i><i class="bauble b4"></i><i class="bauble b5"></i></tree-art></hero-art><div class="scrollhint">NEECHE KUCH INTERESTING HAI &nbsp; ↓</div></div></section>
+<section id="wonder"><div class="wrap"><div class="section-head"><div class="kicker">01 — SURPRISE ZONE</div><h2>Dekho the <i>kuch khaas.</i></h2><p>Har section mein kuch naya chhupa hai. Jo pasand aaye, uspe tap karo — shuru kahin se bhi kar sakte ho.</p><div class="divider"></div></div>
+<div class="grid">
+<article class="tile"><span class="tile-num">01</span><span class="tile-icon">01</span><h3>Chaar Logon Ki Secret File</h3><p>Chaar naam. Chaar alag personalities. Har ek ke naam ek secret observation.</p><button onclick="openDossier()">CASE FILE KHOLO ↗</button></article>
+<article class="tile"><span class="tile-num">02</span><span class="tile-icon">✉</span><h3>Unsent Christmas Khat</h3><p>Woh baatein jo normally chat mein nahi likhi jaati.</p><button onclick="go('letter')">LETTER PADHO ↗</button></article>
+<article class="tile"><span class="tile-num">03</span><span class="tile-icon">?</span><h3>Sabse Zyada Chances Kiske Hain...?</h3><p>Ek sawaal, chaar options — aur group ka honest verdict.</p><button onclick="go('play')">VERDICT DO ↗</button></article>
+<article class="tile"><span class="tile-num">04</span><span class="tile-icon">◈</span><h3>Random Plot Twist</h3><p>Agli screen par kya niklega? Pehle se guess karna mushkil hai.</p><button onclick="plotTwist()">PLOT TWIST DEKHO ↗</button></article>
+<article class="tile"><span class="tile-num">05</span><span class="tile-icon">⌁</span><h3>Raat Wala Winter Scene</h3><p>Thoda sukoon, thoda winter vibe — bina bachchon wali animation ke.</p><button onclick="snowGlobe()">SCENE CHANGE KARO ↗</button></article>
+<article class="tile"><span class="tile-num">06</span><span class="tile-icon">⌘</span><h3>Apni Chaar Logon Ki Team</h3><p>In chaar logon ki team ka unofficial motto kya hona chahiye?</p><button onclick="showMotto()">MOTTO GENERATE KARO ↗</button></article>
+<article class="tile"><span class="tile-num">07</span><span class="tile-icon">✦</span><h3>Future Headlines</h3><p>Ek funny prediction — agle saal ki imaginary breaking news.</p><button onclick="futureHeadline()">HEADLINE DEKHO ↗</button></article>
+<article class="tile"><span class="tile-num">08</span><span class="tile-icon">▣</span><h3>Yaadon Ka Kona</h3><p>Ek chhota sa reminder ki best moments planned nahi hote.</p><button onclick="show('Yaadon Ka Kona','Kabhi random hasi, kabhi useless debates, kabhi ek dusre ki khinchai — baad mein wahi moments sabse zyada yaad aate hain. In chaar naamon ke saath bhi kuch aise moments bante rahein.')">YAAD KHOLIYE ↗</button></article>
+<article class="tile"><span class="tile-num">09</span><span class="tile-icon">⌑</span><h3>Chhupa Hua Vault</h3><p>Ek private note locked hai. Code ke bina entry nahi.</p><button onclick="vault()">UNLOCK KARO ↗</button></article>
+<article class="tile"><span class="tile-num">10</span><span class="tile-icon">▧</span><h3>Apni Photos Ka Corner</h3><p>Yahan apni favourite photos add karke isse personal bana sakte ho.</p><button onclick="show('Apni Photos Ka Corner','Is section ko aap chaaron ki real photos ke liye rakha gaya hai. GitHub par images upload karke baad mein yahan add ki ja sakti hain.')">WALL DEKHO ↗</button></article>
+<article class="tile"><span class="tile-num">11</span><span class="tile-icon">↗</span><h3>Ek Sachcha Sawaal</h3><p>Ek sawaal jiska answer soch kar dena padega.</p><button onclick="show('Ek sachcha sawaal','Agar agle saal ke end mein tum chaaron ek hi jagah baitho, toh aaj ki kaunsi baat ya memory sabse pehle yaad karna chahoge?')">SAWAAL KHOLO ↗</button></article>
+<article class="tile"><span class="tile-num">12</span><span class="tile-icon">✧</span><h3>Aakhri Paigaam</h3><p>End mein ek message. Short, simple aur dil se.</p><button onclick="go('final')">LAST MESSAGE ↗</button></article>
+</div></div></section>
+<section id="gift"><div class="wrap"><div class="section-head"><div class="kicker">02 — GIFT KA SURPRISE</div><h2>Yeh koi normal gift nahi hai. <i>Iske andar ek surprise chhupa hai.</i></h2><p>Gift par tap karo. Surprise saamne aayega.</p></div><div class="feature"><div class="giftbox" onclick="unwrap()" style="font:300 54px 'Cormorant Garamond';letter-spacing:.12em;color:var(--pale)">KHOLO</div><h3>Chaar naam. <i style="color:var(--pale)">Ek surprise.</i></h3><p>Astha, Naitik, Junnu aur Sinnu — iss page ka main plot tum chaaron ho.</p><button class="btn" onclick="unwrap()">GIFT KHOL KAR DEKHO</button><div id="giftReveal" class="reveal hide">Official announcement: aaj ke din koi boring formal wish nahi. Bas thoda hasna, thoda surprise hona aur ek nayi memory add karna. — Astha, Naitik, Junnu & Sinnu</div></div></div></section>
+<section id="letter"><div class="wrap"><div class="section-head"><div class="kicker">03 — EK KHAS KHAT</div><h2>Thodi si baat, <i>seedhe dil se.</i></h2><p>Koi formal speech nahi — bas dil se likhi hui kuch baatein.</p></div><div class="letter"><div class="stamp">✦</div><div class="letter-kicker">CHRISTMAS NOTE · APNI TEAM KE NAAM</div><h3>Astha, Naitik, Junnu aur Sinnu ke naam,</h3><p>Har group mein kuch log hote hain jinke saath normal din bhi thoda interesting ban jaata hai. Kabhi random baatein, kabhi hasi-mazaak, kabhi chhoti si nok-jhok — aur kabhi bina kisi reason ke ek achhi memory ban jaati hai.</p><p>Is Christmas par bas itni si wish hai: tum chaaron ke paas naye experiences hon, goals poore karne ka confidence ho, aur life kitni bhi busy ho jaaye, hasi-mazaak ke liye thodi jagah hamesha bachi rahe.</p><p>Perfect rehna zaroori nahi. Real rehna kaafi hai. Aur haan, iss group ki bakwaas kabhi completely band nahi honi chahiye.</p><p class="signature">Dher saari achhi wishes ke saath,<br>Tumhara Christmas crew · 2026</p></div></div></section>
+<section id="play"><div class="wrap"><div class="section-head"><div class="kicker">04 — GROUP KA FAISLA</div><h2>Sabse zyada chances kiske hain...? <i>?</i></h2><p>Ek situation aayegi. Chaaron mein se kisi ek ko choose karo. Koi score nahi — bas asli group wali masti.</p></div><div class="playbox"><div style="font:italic 29px 'Cormorant Garamond';color:var(--pale)">Tumhara faisla</div><p style="font-size:11px;line-height:1.8;color:var(--muted)">Kaun bina plan ke sabse pehle adventure ke liye haan bolega?</p><div class="stars" id="stars"><button onclick="verdict('Astha')">Astha</button><button onclick="verdict('Naitik')">Naitik</button><button onclick="verdict('Junnu')">Junnu</button><button onclick="verdict('Sinnu')">Sinnu</button></div><div id="score" style="font:italic 24px 'Cormorant Garamond';color:var(--pale);min-height:52px">Ab apna answer choose karo.</div><button class="btn btn-outline" onclick="nextScenario()" style="margin-top:15px">AGLA SAWAAL</button></div></div></section>
+<section id="wish"><div class="wrap"><div class="section-head"><div class="kicker">05 — TUMHARA MESSAGE</div><h2>Ek wish likho. <i>Apne style mein.</i></h2><p>Jo bhi kehna hai, yahan likho. Submit karte hi tumhara message saamne aa jayega.</p></div><div class="feature"><div class="jar" style="font:italic 32px 'Cormorant Garamond';color:var(--pale)">TUMHARE ALFAAZ</div><textarea id="wishText" placeholder="Astha, Naitik, Junnu aur Sinnu ke liye meri wish..."></textarea><button class="btn" onclick="saveWish()">MESSAGE LOCK KARO</button><div id="wishResult" class="reveal hide"></div></div></div></section>
+<section id="final"><div class="wrap"><div class="feature"><div class="kicker">AAKHRI PAIGAAM</div><div style="font-size:35px;margin:24px">✦ · ✦</div><h3>Chaar naam. <i style="color:var(--pale)">Ek yaadgaar chapter.</i></h3><p>Astha, Naitik, Junnu aur Sinnu — Christmas toh ek din ka hai, lekin achhi memories ka expiry date nahi hota. Apna scene banao, apni stories likho aur life ko interesting rakhna.</p><button class="btn" onclick="show('Merry Christmas, team!','Astha, Naitik, Junnu aur Sinnu — tum chaaron ko Merry Christmas! Khush raho, mast raho aur apni wali madness maintain rakho.')">AAKHRI WISH DEKHO</button><div class="divider"></div><div style="font:italic 25px 'Cormorant Garamond';color:var(--pale)">Merry Christmas · 2026</div></div></div></section>
+<footer><b>NOËL</b>ASTHA · NAITIK · JUNNU · SINNU<br><br>CHRISTMAS DAY · 25 DECEMBER 2026</footer>
+<div class="modal hide" id="modal" onclick="if(event.target===this)closeModal()"><div class="modalbox"><button class="close" onclick="closeModal()">×</button><div style="font-size:25px;color:var(--gold)">✦</div><h3 id="modalTitle">Ek chhota sa surprise</h3><p id="modalText"></p><button class="btn btn-outline" onclick="closeModal()">YAHAN BAND KARO</button></div></div><div id="toast" class="toast"></div>
 <script>
-window.addEventListener('error', function(e) {
-  document.body.innerHTML +=
-    '<div style="position:fixed;z-index:99999;top:10px;left:10px;right:10px;background:#fff;color:#900;padding:15px;overflow-wrap:anywhere;">ERROR: ' +
-    e.message + '</div>';
-});
+const snow=document.getElementById('snow');let snowOn=true;for(let i=0;i<90;i++){let e=document.createElement('span');e.className='flake';e.textContent=Math.random()>.6?'✦':'•';e.style.left=Math.random()*100+'%';e.style.animationDuration=7+Math.random()*14+'s';e.style.animationDelay=-Math.random()*18+'s';e.style.fontSize=5+Math.random()*10+'px';snow.appendChild(e)}
+function go(id){document.getElementById(id).scrollIntoView({behavior:'smooth'})}
+document.getElementById('snowToggle').onclick=()=>{snowOn=!snowOn;snow.style.display=snowOn?'block':'none';document.getElementById('snowToggle').textContent='SNOW · '+(snowOn?'ON':'OFF')};
+let sound=false,ctx;document.getElementById('soundToggle').onclick=()=>{sound=!sound;document.getElementById('soundToggle').textContent='SOUND · '+(sound?'ON':'OFF');if(sound){try{ctx=new(window.AudioContext||window.webkitAudioContext)();chime()}catch(e){toast('Audio is unavailable in this browser.')}}};
+function chime(){if(!sound||!ctx)return;[523.25,659.25,783.99,1046.5].forEach((n,i)=>{let o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.value=n;g.gain.setValueAtTime(.0001,ctx.currentTime+i*.12);g.gain.exponentialRampToValueAtTime(.045,ctx.currentTime+i*.12+.025);g.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+i*.12+.55);o.connect(g);g.connect(ctx.destination);o.start(ctx.currentTime+i*.12);o.stop(ctx.currentTime+i*.12+.6)})}
 
-window.addEventListener('unhandledrejection', function(e) {
-  document.body.innerHTML +=
-    '<div style="position:fixed;z-index:99999;top:100px;left:10px;right:10px;background:#fff;color:#900;padding:15px;overflow-wrap:anywhere;">ERROR: ' +
-    e.reason + '</div>';
-});
-</script>
-  <script type="module">
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
-import { OrbitControls } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js';
+const scenarios=[
+"Kaun late reply karke bolega: 'abhi dekha'?",
+"Kaun bina research ke sabse confident opinion dega?",
+"Kaun group ka unofficial problem-solver banega?",
+"Kaun trip ka plan banayega aur phir khud hi confuse ho jayega?",
+"Kaun serious moment mein bhi hasi nikaal dega?"
+];
+let scenarioIndex=0;
+function verdict(name){document.getElementById('score').textContent='Group verdict: '+name+' ko nomination mil gaya. Ab baaki teen apni safai dein.';if(sound)chime()}
+function nextScenario(){scenarioIndex=(scenarioIndex+1)%scenarios.length;document.querySelector('#play .playbox p').textContent=scenarios[scenarioIndex];document.getElementById('score').textContent='Ab apna verdict choose karo.'}
+function openDossier(){let n=prompt('Kiski file kholni hai? Astha / Naitik / Junnu / Sinnu');if(!n)return;let k=n.trim().toLowerCase();let files={astha:'Case note: vibe check strong, aur group ki story mein apna alag chapter.',naitik:'Case note: surprise plan karne wala, details mein atakne wala, par idea chhodta nahi.',junnu:'Case note: unpredictable entry, random commentary aur scene ko interesting banane ki ability.',sinnu:'Case note: group ke plot mein unexpected twist laane ka full potential.'};if(files[k])show('CASE FILE · '+k.toUpperCase(),files[k]);else toast('Naam list mein nahi mila. Spelling check karo.');}
+function plotTwist(){const twists=['Plot twist: jis surprise ko tum dhoondh rahe the, woh tum khud ho.','Breaking: group ne aaj ke liye boring rehna officially ban kar diya.','Unexpected update: ek aur memory banne wali hai.','Plot twist: iss baar kisi ko roast nahi kiya jayega... shayad.'];show('ACHANAK AAYA PLOT TWIST',twists[Math.floor(Math.random()*twists.length)])}
+function showMotto(){const mottos=['Plan kam, memories zyada.','Logic apni jagah, bakwaas apni jagah.','Four minds. Zero boring moments.','Ek dusre ki taang kheecho, par saath mat chhodo.'];show('APNI TEAM KA MOTTO',mottos[Math.floor(Math.random()*mottos.length)])}
+function futureHeadline(){const headlines=['2027: Astha, Naitik, Junnu aur Sinnu ne phir ek random plan ko legendary bana diya.','Breaking: chaar logon ki team ne boring day ko bhi story bana diya.','Exclusive: group chat ki bakwaas ab cultural heritage declare hone wali hai.','Update: in chaaron ka next plan abhi tak kisi ko samajh nahi aaya.'];show('AANE WALE KAL KI HEADLINE',headlines[Math.floor(Math.random()*headlines.length)])}
 
-const mount=document.querySelector('#scene');
-const scene=new THREE.Scene(); scene.background=new THREE.Color(0x09182a); scene.fog=new THREE.FogExp2(0x09182a,.027);
-const camera=new THREE.PerspectiveCamera(55,innerWidth/innerHeight,.1,180); camera.position.set(0,5.5,13);
-const renderer=new THREE.WebGLRenderer({antialias:true,alpha:false}); renderer.setSize(innerWidth,innerHeight); renderer.setPixelRatio(Math.min(devicePixelRatio,2)); renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap; renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=1.15; mount.appendChild(renderer.domElement);
-const controls=new OrbitControls(camera,renderer.domElement); controls.enableDamping=true; controls.minDistance=5; controls.maxDistance=22; controls.maxPolarAngle=Math.PI*.49; controls.target.set(0,2.2,0);
-scene.add(new THREE.HemisphereLight(0xc8e2ff,0x263044,2.1));
-const moon=new THREE.DirectionalLight(0xd7e8ff,2.2); moon.position.set(-7,12,6); moon.castShadow=true; moon.shadow.mapSize.set(2048,2048); scene.add(moon);
-const warm=new THREE.PointLight(0xffc978,38,30); warm.position.set(0,5,2); scene.add(warm);
-const mat=(c,r=.8,m=0)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m});
-const snowMat=mat(0xe8f3fb,.95), bark=mat(0x4a2d20), green=mat(0x0c493b,.85), green2=mat(0x12624b,.8), gold=mat(0xe7b95e,.28,.72), red=mat(0xa51f32,.35,.25), blue=mat(0x244f88,.5,.15), skin=mat(0xd7a27d), dark=mat(0x172333), white=mat(0xf2eee6);
-function mesh(geo,material,x,y,z,scale){const o=new THREE.Mesh(geo,material);o.position.set(x,y,z);if(scale)o.scale.set(...scale);o.castShadow=true;o.receiveShadow=true;scene.add(o);return o}
-const ground=mesh(new THREE.PlaneGeometry(180,180),snowMat,0,-.12,0);ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;
-const tree=new THREE.Group();scene.add(tree);
-mesh(new THREE.CylinderGeometry(.18,.28,1.1,10),bark,0,.52,0);
-for(let i=0;i<5;i++){const h=2.35-i*.25, radius=1.8-i*.28;const cone=new THREE.Mesh(new THREE.ConeGeometry(radius,h,12),i%2?green:green2);cone.position.y=1.15+i*.82;cone.castShadow=true;tree.add(cone)}
-// Tree ornaments
-const ornaments=[];
-for(let i=0;i<48;i++){const y=1.3+Math.random()*3.4;const t=Math.random()*Math.PI*2;const radius=1.62-(y-1.2)*.34;const ball=new THREE.Mesh(new THREE.SphereGeometry(.075+Math.random()*.045,12,10),[gold,red,blue,white][i%4]);ball.position.set(Math.cos(t)*radius,y,Math.sin(t)*radius);ball.castShadow=true;tree.add(ball);ornaments.push(ball)}
-const star=new THREE.Mesh(new THREE.OctahedronGeometry(.34),gold);star.position.y=4.95;tree.add(star);const starLight=new THREE.PointLight(0xffd47b,0,8);starLight.position.set(0,5,0);tree.add(starLight);
-const treeLights=[];for(let i=0;i<28;i++){const y=1.2+i*.13,t=i*2.4,r=1.65-(y-1.2)*.34;const bulb=new THREE.Mesh(new THREE.SphereGeometry(.045,8,8),new THREE.MeshBasicMaterial({color:i%2?0xffd47b:0xa9dfff}));bulb.position.set(Math.cos(t)*r,y,Math.sin(t)*r);tree.add(bulb);treeLights.push(bulb)}
-// Village houses
-function house(x,z,s=1,lightColor=0xffc66d){const g=new THREE.Group();g.position.set(x,0,z);g.scale.setScalar(s);scene.add(g);
- const body=new THREE.Mesh(new THREE.BoxGeometry(2,1.5,1.8),mat(0x6c4b3c));body.position.y=.75;body.castShadow=true;g.add(body);
- const roof=new THREE.Mesh(new THREE.ConeGeometry(1.55,1.2,4),mat(0x263c50));roof.rotation.y=Math.PI/4;roof.position.y=2.05;roof.castShadow=true;g.add(roof);
- const winMat=new THREE.MeshStandardMaterial({color:lightColor,emissive:lightColor,emissiveIntensity:1.6});
- for(const xx of [-.55,.55]){const w=new THREE.Mesh(new THREE.PlaneGeometry(.38,.48),winMat);w.position.set(xx,.95,.91);g.add(w)}
- const door=mesh(new THREE.BoxGeometry(.38,.8,.08),bark,x,.4,z+0.94);g.add(door);door.position.set(0,.4,.94);
- const snowcap=new THREE.Mesh(new THREE.ConeGeometry(1.63,.18,4),snowMat);snowcap.rotation.y=Math.PI/4;snowcap.position.y=2.55;g.add(snowcap);return g}
-house(-6,-5,1.2);house(6,-6,1.15,0xffdf9a);house(-8,2,.9,0xb5dfff);house(8,1,1,0xffc6a2);house(-4,7,.8);house(5,7,.9);
-for(let i=0;i<18;i++){const x=(Math.random()-.5)*35,z=(Math.random()-.5)*30;if(Math.abs(x)<2&&z<3)continue;const trunk=mesh(new THREE.CylinderGeometry(.08,.12,1.1,7),bark,x,.55,z);const c=mesh(new THREE.ConeGeometry(.9,2.5,8),green,x,2.1,z);mesh(new THREE.SphereGeometry(.65,10,8),snowMat,x,3.05,z,[1,.18,1])}
-// Path lanterns
-for(let z=-7;z<10;z+=3){for(const x of [-2.8,2.8]){mesh(new THREE.CylinderGeometry(.035,.05,1.3,8),dark,x,.65,z);mesh(new THREE.SphereGeometry(.13,12,10),gold,x,1.35,z);const l=new THREE.PointLight(0xffc979,2,4);l.position.set(x,1.4,z);scene.add(l)}}
-// Characters: friendly stylized 3D avatars, with supplied real photos kept in the memory album.
-function person(x,z,coat,hatColor){const g=new THREE.Group();g.position.set(x,0,z);scene.add(g);
- const legs=mat(0x202b39), coatMat=mat(coat,.65), hat=mat(hatColor), face=skin;
- const torso=new THREE.Mesh(new THREE.CapsuleGeometry(.34,.72,5,10),coatMat);torso.position.y=1.15;g.add(torso);
- for(const dx of [-.18,.18]){const leg=new THREE.Mesh(new THREE.CylinderGeometry(.105,.13,.75,9),legs);leg.position.set(dx,.48,0);g.add(leg);const boot=new THREE.Mesh(new THREE.BoxGeometry(.24,.13,.38),dark);boot.position.set(dx,.12,.08);g.add(boot)}
- const head=new THREE.Mesh(new THREE.SphereGeometry(.32,20,16),face);head.position.y=2.05;g.add(head);
- const hair=new THREE.Mesh(new THREE.SphereGeometry(.33,16,12,0,Math.PI*2,0,Math.PI*.55),dark);hair.position.set(0,2.13,-.02);g.add(hair);
- const scarf=new THREE.Mesh(new THREE.TorusGeometry(.31,.07,8,20),mat(0xc52d3c));scarf.rotation.x=Math.PI/2;scarf.position.y=1.72;g.add(scarf);
- const cap=new THREE.Mesh(new THREE.SphereGeometry(.28,16,12),hat);cap.scale.set(1,.55,1);cap.position.y=2.34;g.add(cap);
- const pom=new THREE.Mesh(new THREE.SphereGeometry(.09,10,8),white);pom.position.y=2.53;g.add(pom);
- for(const dx of [-.11,.11]){const eye=new THREE.Mesh(new THREE.SphereGeometry(.035,8,8),dark);eye.position.set(dx,2.08,.285);g.add(eye)}
- const armGeo=new THREE.CylinderGeometry(.09,.11,.62,9);
- for(const dx of [-.43,.43]){const arm=new THREE.Mesh(armGeo,coatMat);arm.position.set(dx,1.25,0);arm.rotation.z=dx<0?-.25:.25;g.add(arm)}
- return g}
-const naitik=person(-.72,2,0x244f88,0x193b64), astha=person(.72,2,0x8e334c,0x7b263d);
-// Snow particles
-const count=2400, positions=new Float32Array(count*3), speeds=new Float32Array(count);
-for(let i=0;i<count;i++){positions[i*3]=(Math.random()-.5)*40;positions[i*3+1]=Math.random()*22;positions[i*3+2]=(Math.random()-.5)*40;speeds[i]=.5+Math.random()*1.3}
-const snowGeo=new THREE.BufferGeometry();snowGeo.setAttribute('position',new THREE.BufferAttribute(positions,3));const snow=new THREE.Points(snowGeo,new THREE.PointsMaterial({color:0xf3f8ff,size:.055,transparent:true,opacity:.85}));scene.add(snow);
-// Fireworks particles
-let fireworks=[];function burst(){const origin=new THREE.Vector3((Math.random()-.5)*12,5+Math.random()*5,-5-Math.random()*7);for(let i=0;i<95;i++){const m=new THREE.Mesh(new THREE.SphereGeometry(.035,6,6),new THREE.MeshBasicMaterial({color:[0xffd27a,0xfff1c5,0xf18c9b,0x9dd9ff][Math.floor(Math.random()*4)]}));m.position.copy(origin);scene.add(m);const v=new THREE.Vector3((Math.random()-.5)*.13,Math.random()*.15,(Math.random()-.5)*.13);fireworks.push({m,v,life:1})}}
-let stage=0, decorated=false, soundOn=false, audioCtx=null;
-const panel=document.querySelector('#panel'), title=document.querySelector('#title'),copy=document.querySelector('#copy'),eyebrow=document.querySelector('#eyebrow'),primary=document.querySelector('#primary'),actions=document.querySelector('#actions'),hint=document.querySelector('#hint'),toast=document.querySelector('#toast');
-function showToast(t){toast.textContent=t;toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),2800)}
-function stageUI(){const data=[
- ['A winter story begins','The Christmas Tree','A quiet snowy evening is waiting for two friends. Let’s light up this little world together.','Decorate the tree ✦'],
- ['A village full of wonder','Welcome to Snow Village','The tree is glowing. Beyond it, a whole village is covered in soft winter snow. Take a look around.','Meet Junnu & Seenu'],
- ['Two friends, one winter','Junnu & Seenu','Junnu (Astha) and Seenu (Naitik) have arrived. Their little Christmas adventure is just beginning.','Explore the village'],
- ['A sky full of wishes','Naitik & Astha · Best Friends','A little sparkle for a friendship worth celebrating. Look up — this moment is yours.','Call Santa 🎅'],
- ['A gift from Santa','A Christmas surprise','Santa has brought a little box of memories, a letter and a surprise made especially for you both.','Open the gift 🎁'],
- ['A little memory book','Merry Christmas, Naitik & Astha','Some moments deserve to be kept. Here is your little Christmas memory book.','Open memory book']
-];const d=data[stage];eyebrow.textContent=d[0];title.textContent=d[1];copy.textContent=d[2];primary.textContent=d[3];hint.textContent=stage===0?'Drag to look around · Scroll to zoom':'Drag to explore the snowy village · Scroll to zoom'}
-stageUI();
-function decorate(){decorated=true;starLight.intensity=24;star.material=new THREE.MeshStandardMaterial({color:0xffe4a0,emissive:0xffc34a,emissiveIntensity:3,metalness:.5});treeLights.forEach((b,i)=>b.material.color.set(i%2?0xffd66e:0x9fe7ff));showToast('THE TREE IS LIT ✦');}
-primary.addEventListener('click',()=>{
- if(stage===0){decorate();stage=1;stageUI();camera.position.set(0,6,14);controls.target.set(0,2,0)}
- else if(stage===1){stage=2;stageUI();camera.position.set(0,5,11);controls.target.set(0,1.8,1)}
- else if(stage===2){stage=3;stageUI();burst();setTimeout(burst,800);setTimeout(burst,1700);showToast('NAITIK & ASTHA · BEST FRIENDS');}
- else if(stage===3){stage=4;stageUI();burst();showToast('SANTA IS ON HIS WAY…');setTimeout(()=>{santa.visible=true;},900)}
- else if(stage===4){openGift();stage=5;stageUI()}
- else {openAlbum()}
-});
-document.querySelector('#sound').addEventListener('click',()=>{soundOn=!soundOn;document.querySelector('#sound').textContent='Sound: '+(soundOn?'on':'off');if(soundOn){try{audioCtx=new (window.AudioContext||window.webkitAudioContext)();const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();osc.type='sine';osc.frequency.value=523.25;gain.gain.value=.035;osc.connect(gain);gain.connect(audioCtx.destination);osc.start();osc.stop(audioCtx.currentTime+.35)}catch(e){}}});
- // Santa and sleigh, built from simple 3D shapes
-const santa=new THREE.Group();scene.add(santa);santa.visible=false;santa.position.set(-9,8,-8);
-const santaBody=new THREE.Mesh(new THREE.SphereGeometry(.45,14,12),red);santa.add(santaBody);
-const santaHead=new THREE.Mesh(new THREE.SphereGeometry(.28,14,12),skin);santaHead.position.y=.55;santa.add(santaHead);
-const santaHat=new THREE.Mesh(new THREE.ConeGeometry(.22,.55,10),red);santaHat.position.y=.92;santa.add(santaHat);
-const sleigh=new THREE.Mesh(new THREE.BoxGeometry(1.5,.35,.65),gold);sleigh.position.set(.7,-.25,0);santa.add(sleigh);
-const gift=new THREE.Group();scene.add(gift);gift.position.set(0,.2,-1.3);gift.visible=false;
-const box=new THREE.Mesh(new THREE.BoxGeometry(1.2,.85,1),red);gift.add(box);
-const lid=new THREE.Mesh(new THREE.BoxGeometry(1.28,.18,1.08),gold);lid.position.y=.5;gift.add(lid);
-const ribbon1=new THREE.Mesh(new THREE.BoxGeometry(.18,.98,1.04),gold);gift.add(ribbon1);
-const ribbon2=new THREE.Mesh(new THREE.BoxGeometry(1.24,.98,.16),gold);gift.add(ribbon2);
-const bow1=new THREE.Mesh(new THREE.TorusGeometry(.22,.07,8,16,.0,Math.PI*1.65),gold);bow1.position.y=.68;bow1.rotation.x=Math.PI/2;gift.add(bow1);
-const giftLight=new THREE.PointLight(0xffc45c,0,7);giftLight.position.set(0,1,0);gift.add(giftLight);
-function openGift(){gift.visible=true;giftLight.intensity=22;lid.rotation.z=-.85;lid.position.y=.85;burst();showToast('A LITTLE BOX FULL OF MEMORIES');}
-function openAlbum(){document.querySelector('#modalTitle').textContent='A little memory book · Naitik & Astha';document.querySelector('#modalContent').innerHTML=`<div class="letter">Dear Junnu & Seenu,\n\nChristmas is not only about lights, gifts or snow. It is also about the little memories that make ordinary days special.\n\nMay this tiny winter world remind you both to keep laughing, collecting good moments and cheering each other on. No matter how busy life gets, may kindness and friendship always find their way back.\n\nMerry Christmas, Astha (Junnu) & Naitik (Seenu)!\n\n— A little Christmas surprise, made with care ✨</div><h3 style="color:#f4d28a;font-weight:normal;margin:20px 0 10px">Our memory gallery</h3><div class="gallery"><img src="assets/naitik-blue-suit.jpg" alt="Naitik"><img src="assets/astha-white-dupatta.jpg" alt="Astha"><img src="assets/naitik-selfie.jpg" alt="Naitik memory"><img src="assets/astha-mirror.jpg" alt="Astha memory"><img src="assets/astha-soft-portrait.jpg" alt="Astha memory"><img src="assets/astha-yellow-outfit.jpg" alt="Astha memory"></div><p style="margin-top:14px;color:#f2d99b">NAITIK & ASTHA · BEST FRIENDS</p>`;document.querySelector('#modal').classList.add('show')}
-function openGift(){gift.visible=true;giftLight.intensity=22;lid.rotation.z=-.85;lid.position.y=.85;burst();showToast('A LITTLE BOX FULL OF MEMORIES');}
-document.querySelector('#closeModal').onclick=()=>document.querySelector('#modal').classList.remove('show');
-document.querySelector('#modal').addEventListener('click',e=>{if(e.target.id==='modal')e.currentTarget.classList.remove('show')});
-function animate(t){requestAnimationFrame(animate);const dt=.016;controls.update();
- const p=snowGeo.attributes.position.array;for(let i=0;i<count;i++){p[i*3+1]-=speeds[i]*dt;if(p[i*3+1]<0){p[i*3+1]=22;p[i*3]=(Math.random()-.5)*40;p[i*3+2]=(Math.random()-.5)*40}}snowGeo.attributes.position.needsUpdate=true;
- tree.rotation.y=Math.sin(t*.0002)*.035;star.rotation.y=t*.0008;treeLights.forEach((b,i)=>{b.scale.setScalar(.8+Math.sin(t*.004+i)*.22)});
- naitik.position.y=Math.sin(t*.002)*.025;astha.position.y=Math.sin(t*.002+1)*.025;
- if(santa.visible){santa.position.x+=(1.0-santa.position.x)*.004;santa.position.y=7.5+Math.sin(t*.003)*.3;santa.rotation.z=Math.sin(t*.002)*.06;if(santa.position.x>-.1){santa.visible=false;gift.visible=true;giftLight.intensity=20;}}
- gift.rotation.y+=.004;
- for(let i=fireworks.length-1;i>=0;i--){const f=fireworks[i];f.m.position.add(f.v);f.v.y-=.002;f.life-=.012;f.m.material.opacity=f.life;f.m.material.transparent=true;if(f.life<=0){scene.remove(f.m);fireworks.splice(i,1)}}
- renderer.render(scene,camera)}
-animate(0);
-addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
+function show(t,m){document.getElementById('modalTitle').textContent=t;document.getElementById('modalText').textContent=m;document.getElementById('modal').classList.remove('hide');if(sound)chime()}
+function closeModal(){document.getElementById('modal').classList.add('hide')}
+function toast(t){let e=document.getElementById('toast');e.textContent=t;e.classList.add('show');setTimeout(()=>e.classList.remove('show'),2400)}
+function unwrap(){document.getElementById('giftReveal').classList.remove('hide');if(sound)chime()}
+const wishes=['May your heart stay hopeful and your days feel bright.','May a beautiful surprise find you when you least expect it.','May peace find a home in your heart this season.','May the year ahead bring kind people and brave new beginnings.','May ordinary moments become your favourite memories.'];
+function randomWish(){show('Random Christmas thought',wishes[Math.floor(Math.random()*wishes.length)])}
+function reflection(word){document.getElementById('score').textContent='May '+word.toLowerCase()+' find its way into more of your days.';if(sound)chime()}
+function vault(){let v=prompt('Secret code daalo (MMDD)');if(v===null)return;if(v.trim()==='1225')show('Vault unlocked','Secret message: tum chaaron ki group energy alag hi level ki hai. Isko boring mat hone dena. — Naitik');else toast('Code match nahi hua. Hint: Christmas ki date, MMDD.')}
+function snowGlobe(){for(let i=0;i<22;i++){let e=document.createElement('span');e.className='flake';e.textContent='❄';e.style.left=Math.random()*100+'%';e.style.animationDuration=2+Math.random()*4+'s';e.style.fontSize=12+Math.random()*14+'px';snow.appendChild(e);setTimeout(()=>e.remove(),6000)}toast('A quieter winter moment.')}
+function saveWish(){let v=document.getElementById('wishText').value.trim();if(!v){toast('Write your wish before sealing it.');return}let e=document.getElementById('wishResult');e.textContent='Tumhari wish yahan seal ho gayi: “'+v+'” ✨';e.classList.remove('hide');document.getElementById('wishText').value='';if(sound)chime()}
+window.addEventListener('scroll',()=>{let h=document.documentElement.scrollHeight-innerHeight;document.getElementById('progress').style.width=(h?scrollY/h*100:0)+'%'});
+
 </script>
 </body></html>
